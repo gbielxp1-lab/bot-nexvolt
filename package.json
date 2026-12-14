@@ -1,0 +1,38 @@
+{
+  "name": "discord-panel-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot de vendas automaticas para Discord com Mercado Pago (Pix), entrega de keys e cargos",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "deploy:commands": "tsx src/discord/deploy-commands.ts",
+    "deploy:commands:prod": "node dist/discord/deploy-commands.js",
+    "check:discord": "tsx scripts/check-discord.ts",
+    "setup": "npm install && npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

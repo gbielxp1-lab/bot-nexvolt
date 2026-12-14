@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: discord-panel-store
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/store.db
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: MERCADOPAGO_ACCESS_TOKEN
+        sync: false
+      - key: MERCADOPAGO_WEBHOOK_SECRET
+        sync: false
+      - key: MERCADOPAGO_SANDBOX
+        value: "false"
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: OWNER_IDS
+        sync: false
+      - key: LOG_LEVEL
+        value: info
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
